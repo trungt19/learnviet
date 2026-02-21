@@ -1,6 +1,7 @@
 "use client";
 
 import { useAppStore } from "@/lib/store";
+import { LivesDisplay } from "@/components/LivesDisplay";
 import { motion } from "framer-motion";
 
 export function XPBar() {
@@ -35,6 +36,11 @@ export function XPBar() {
             transition={{ duration: 0.5, ease: "easeOut" }}
           />
         </div>
+      </div>
+
+      {/* Lives */}
+      <div className="flex-shrink-0">
+        <LivesDisplay />
       </div>
 
       {/* Streak */}

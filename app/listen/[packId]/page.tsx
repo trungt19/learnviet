@@ -8,6 +8,7 @@ import { speakWord } from "@/lib/audio";
 import { smallBurst, celebrationBurst } from "@/lib/confetti";
 import { playCorrectChime, playIncorrectBuzz } from "@/lib/sounds";
 import { ProgressBar } from "@/components/ProgressBar";
+import { OutOfLivesModal } from "@/components/OutOfLivesModal";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { VocabWord } from "@/types";
@@ -37,6 +38,9 @@ export default function ListenPage() {
     updateStreak,
     updateWordProgress,
     setLastPack,
+    lives,
+    isPremium,
+    loseLife,
   } = useAppStore();
 
   const pack = getPackById(packId, customPacks);
@@ -106,6 +110,9 @@ export default function ListenPage() {
 
       setTimeout(() => {
         if (currentIndex + 1 >= questions.length) {
+          const finalCorrect = correct ? correctCount + 1 : correctCount;
+          const score = Math.round((finalCorrect / questions.length) * 100);
+          if (score < 50) loseLife();
           celebrationBurst();
           setIsComplete(true);
         } else {
@@ -116,7 +123,7 @@ export default function ListenPage() {
         }
       }, 1500);
     },
-    [showResult, questions, currentIndex, packId, addXP, updateWordProgress]
+    [showResult, questions, currentIndex, correctCount, packId, addXP, updateWordProgress, loseLife]
   );
 
   if (!pack) {
@@ -126,6 +133,10 @@ export default function ListenPage() {
         <Link href="/" className="text-jade-600 mt-4 inline-block">Go home</Link>
       </div>
     );
+  }
+
+  if (lives <= 0 && !isPremium) {
+    return <OutOfLivesModal />;
   }
 
   if (pack.words.length < 4) {

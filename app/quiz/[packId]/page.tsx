@@ -7,6 +7,7 @@ import { getPackById } from "@/data/packs";
 import { getWordsForSession } from "@/lib/spacedRepetition";
 import { QuizQuestion } from "@/components/QuizQuestion";
 import { ProgressBar } from "@/components/ProgressBar";
+import { OutOfLivesModal } from "@/components/OutOfLivesModal";
 import { smallBurst, celebrationBurst } from "@/lib/confetti";
 import { playCorrectChime, playIncorrectBuzz } from "@/lib/sounds";
 import { motion, AnimatePresence } from "framer-motion";
@@ -55,6 +56,9 @@ export default function QuizPage() {
     unlockBadge,
     badges,
     setLastPack,
+    lives,
+    isPremium,
+    loseLife,
   } = useAppStore();
 
   const pack = getPackById(packId, customPacks);
@@ -134,6 +138,8 @@ export default function QuizPage() {
 
       if (currentIndex + 1 >= quizItems.length) {
         const finalCorrect = correct ? correctCount + 1 : correctCount;
+        const score = Math.round((finalCorrect / quizItems.length) * 100);
+        if (score < 50) loseLife();
         if (finalCorrect === quizItems.length) addXP(25);
         celebrationBurst();
         checkBadges(finalCorrect, quizItems.length);
@@ -143,7 +149,7 @@ export default function QuizPage() {
         setCurrentIndex((i) => i + 1);
       }
     },
-    [currentIndex, quizItems, correctCount, packId, addXP, updateWordProgress, checkBadges]
+    [currentIndex, quizItems, correctCount, packId, addXP, updateWordProgress, checkBadges, loseLife]
   );
 
   if (!pack) {
@@ -155,6 +161,10 @@ export default function QuizPage() {
         </Link>
       </div>
     );
+  }
+
+  if (lives <= 0 && !isPremium) {
+    return <OutOfLivesModal />;
   }
 
   if (isComplete) {

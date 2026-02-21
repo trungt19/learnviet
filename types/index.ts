@@ -13,7 +13,7 @@ export interface VocabPack {
   name: string;
   emoji: string;
   color: string;
-  category: "basic" | "cultural" | "custom";
+  category: "basic" | "cultural" | "custom" | "intermediate";
   words: VocabWord[];
 }
 
@@ -48,6 +48,31 @@ export interface Badge {
 export interface StreakDay {
   date: string; // YYYY-MM-DD
   xpEarned: number;
+}
+
+// === Dialogue ===
+
+export interface DialogueLine {
+  speaker: string;
+  vietnamese: string;
+  english: string;
+  pronunciation: string;
+  culturalNote?: string;
+}
+
+export interface DialogueQuestion {
+  question: string;
+  options: string[];
+  correctIndex: number;
+}
+
+export interface Dialogue {
+  id: string;
+  title: string;
+  emoji: string;
+  description: string;
+  lines: DialogueLine[];
+  questions: DialogueQuestion[];
 }
 
 // === Advanced Features ===
@@ -143,6 +168,12 @@ export interface AppState {
   // Dialogue progress
   dialogueProgress: Record<string, boolean>;
 
+  // Lives / Premium
+  lives: number;
+  maxLives: number;
+  lastLifeLostAt: string | null;
+  isPremium: boolean;
+
   // Actions
   setUserName: (name: string) => void;
   completeOnboarding: () => void;
@@ -175,4 +206,7 @@ export interface AppState {
   completeScriptLesson: (lessonId: string) => void;
   completeDialogue: (dialogueId: string) => void;
   updateWeeklyXP: (amount: number) => void;
+  loseLife: () => void;
+  checkLifeRefill: () => void;
+  setPremium: (value: boolean) => void;
 }

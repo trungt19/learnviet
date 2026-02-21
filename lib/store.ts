@@ -63,6 +63,10 @@ export const useAppStore = create<AppState>()(
       weekStartDate: null,
       scriptProgress: {},
       dialogueProgress: {},
+      lives: 5,
+      maxLives: 5,
+      lastLifeLostAt: null,
+      isPremium: false,
 
       // Actions
       setUserName: (name: string) => set({ userName: name }),
@@ -259,6 +263,10 @@ export const useAppStore = create<AppState>()(
           weekStartDate: null,
           scriptProgress: {},
           dialogueProgress: {},
+          lives: 5,
+          maxLives: 5,
+          lastLifeLostAt: null,
+          isPremium: state.isPremium,
           userName: state.userName,
           hasOnboarded: state.hasOnboarded,
           soundEnabled: state.soundEnabled,
@@ -395,6 +403,38 @@ export const useAppStore = create<AppState>()(
           }
           return { weeklyXP: state.weeklyXP + amount };
         }),
+
+      // Lives System
+      loseLife: () =>
+        set((state) => {
+          if (state.isPremium) return state;
+          if (state.lives <= 0) return state;
+          return {
+            lives: state.lives - 1,
+            lastLifeLostAt: new Date().toISOString(),
+          };
+        }),
+
+      checkLifeRefill: () =>
+        set((state) => {
+          if (state.lives >= state.maxLives) return state;
+          if (!state.lastLifeLostAt) return state;
+          const elapsed = Date.now() - new Date(state.lastLifeLostAt).getTime();
+          const refills = Math.floor(elapsed / (30 * 60 * 1000));
+          if (refills <= 0) return state;
+          const newLives = Math.min(state.maxLives, state.lives + refills);
+          return {
+            lives: newLives,
+            lastLifeLostAt: newLives >= state.maxLives ? null : new Date().toISOString(),
+          };
+        }),
+
+      setPremium: (value: boolean) =>
+        set((state) => ({
+          isPremium: value,
+          lives: value ? state.maxLives : state.lives,
+          lastLifeLostAt: value ? null : state.lastLifeLostAt,
+        })),
     }),
     {
       name: "viet-app-state",

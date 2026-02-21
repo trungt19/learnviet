@@ -105,6 +105,9 @@ export default function HomePage() {
     streakHistory.find((d) => d.date === today)?.xpEarned || 0;
 
   const basicPacks = vocabularyPacks.filter((p) => p.category === "basic");
+  const intermediatePacks = vocabularyPacks.filter(
+    (p) => p.category === "intermediate"
+  );
   const culturalPacks = vocabularyPacks.filter(
     (p) => p.category === "cultural"
   );
@@ -168,6 +171,18 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Intermediate Sentence Packs */}
+      <section className="mb-6">
+        <h2 className="font-heading font-bold text-lg text-gray-700 mb-3">
+          💬 Intermediate Sentences
+        </h2>
+        <div className="grid grid-cols-3 gap-3">
+          {intermediatePacks.map((pack, i) => (
+            <PackCard key={pack.id} pack={pack} index={i + basicPacks.length} />
+          ))}
+        </div>
+      </section>
+
       {/* Cultural Packs */}
       <section className="mb-6">
         <h2 className="font-heading font-bold text-lg text-gray-700 mb-3">
@@ -175,9 +190,28 @@ export default function HomePage() {
         </h2>
         <div className="grid grid-cols-3 gap-3">
           {culturalPacks.map((pack, i) => (
-            <PackCard key={pack.id} pack={pack} index={i + basicPacks.length} />
+            <PackCard key={pack.id} pack={pack} index={i + basicPacks.length + intermediatePacks.length} />
           ))}
         </div>
+      </section>
+
+      {/* Dialogues CTA */}
+      <section className="mb-6">
+        <Link
+          href="/dialogue"
+          className="flex items-center gap-4 p-4 rounded-2xl bg-gradient-to-r from-jade-50 to-aodai-50 border border-jade-100 hover:shadow-md transition-shadow"
+        >
+          <span className="text-3xl">💬</span>
+          <div className="flex-1">
+            <div className="font-heading font-bold text-gray-800">
+              Cultural Dialogues
+            </div>
+            <div className="text-xs text-gray-500">
+              Practice real Vietnamese conversations
+            </div>
+          </div>
+          <span className="text-jade-500 text-2xl">→</span>
+        </Link>
       </section>
 
       {/* Custom Packs */}
@@ -191,7 +225,7 @@ export default function HomePage() {
               <PackCard
                 key={pack.id}
                 pack={pack}
-                index={i + basicPacks.length + culturalPacks.length}
+                index={i + basicPacks.length + intermediatePacks.length + culturalPacks.length}
               />
             ))}
           </div>

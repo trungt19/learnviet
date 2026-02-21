@@ -7,6 +7,7 @@ import { getPackById } from "@/data/packs";
 import { getWordsForSession } from "@/lib/spacedRepetition";
 import { FlashCard } from "@/components/FlashCard";
 import { ProgressBar } from "@/components/ProgressBar";
+import { OutOfLivesModal } from "@/components/OutOfLivesModal";
 import { smallBurst, celebrationBurst } from "@/lib/confetti";
 import { playCorrectChime } from "@/lib/sounds";
 import { motion, AnimatePresence } from "framer-motion";
@@ -26,6 +27,9 @@ export default function LessonPage() {
     updateWordProgress,
     setLastPack,
     markPackStarted,
+    lives,
+    isPremium,
+    loseLife,
   } = useAppStore();
 
   const pack = getPackById(packId, customPacks);
@@ -61,6 +65,9 @@ export default function LessonPage() {
       }
 
       if (currentIndex + 1 >= sessionWords.length) {
+        const finalCorrect = correct ? correctCount + 1 : correctCount;
+        const score = Math.round((finalCorrect / sessionWords.length) * 100);
+        if (score < 50) loseLife();
         addXP(10);
         celebrationBurst();
         setIsComplete(true);
@@ -69,7 +76,7 @@ export default function LessonPage() {
         setCardKey((k) => k + 1);
       }
     },
-    [currentIndex, sessionWords, packId, addXP, updateWordProgress] // eslint-disable-line react-hooks/exhaustive-deps
+    [currentIndex, sessionWords, packId, correctCount, addXP, updateWordProgress, loseLife] // eslint-disable-line react-hooks/exhaustive-deps
   );
 
   if (!pack) {
@@ -81,6 +88,10 @@ export default function LessonPage() {
         </Link>
       </div>
     );
+  }
+
+  if (lives <= 0 && !isPremium) {
+    return <OutOfLivesModal />;
   }
 
   if (isComplete) {

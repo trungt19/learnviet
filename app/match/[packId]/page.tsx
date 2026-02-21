@@ -7,6 +7,7 @@ import { getPackById } from "@/data/packs";
 import { celebrationBurst, smallBurst } from "@/lib/confetti";
 import { playCorrectChime, playIncorrectBuzz } from "@/lib/sounds";
 import { motion } from "framer-motion";
+import { OutOfLivesModal } from "@/components/OutOfLivesModal";
 import Link from "next/link";
 import { VocabWord } from "@/types";
 
@@ -38,6 +39,8 @@ export default function MatchPage() {
     updateStreak,
     updateWordProgress,
     setLastPack,
+    lives,
+    isPremium,
   } = useAppStore();
 
   const pack = getPackById(packId, customPacks);
@@ -142,6 +145,10 @@ export default function MatchPage() {
         <Link href="/" className="text-jade-600 mt-4 inline-block">Go home</Link>
       </div>
     );
+  }
+
+  if (lives <= 0 && !isPremium) {
+    return <OutOfLivesModal />;
   }
 
   if (isComplete) {

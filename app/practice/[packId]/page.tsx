@@ -9,6 +9,7 @@ import { isSpeechRecognitionSupported } from "@/lib/speechRecognition";
 import { SpeechPractice } from "@/components/SpeechPractice";
 import { AudioButton } from "@/components/AudioButton";
 import { ProgressBar } from "@/components/ProgressBar";
+import { OutOfLivesModal } from "@/components/OutOfLivesModal";
 import { celebrationBurst } from "@/lib/confetti";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
@@ -28,6 +29,9 @@ export default function PracticePage() {
     unlockBadge,
     badges,
     setLastPack,
+    lives,
+    isPremium,
+    loseLife,
   } = useAppStore();
 
   const pack = getPackById(packId, customPacks);
@@ -85,6 +89,10 @@ export default function PracticePage() {
       checkSpeechBadges(totalAttempts + 1);
 
       if (currentIndex + 1 >= sessionWords.length) {
+        const finalSuccess = success ? successCount + 1 : successCount;
+        const finalAttempts = totalAttempts + 1;
+        const score = finalAttempts > 0 ? Math.round((finalSuccess / finalAttempts) * 100) : 0;
+        if (score < 50) loseLife();
         addXP(10);
         celebrationBurst();
         setIsComplete(true);
@@ -97,9 +105,11 @@ export default function PracticePage() {
       sessionWords,
       packId,
       totalAttempts,
+      successCount,
       addXP,
       recordSpeechAttempt,
       checkSpeechBadges,
+      loseLife,
     ]
   );
 
@@ -112,6 +122,10 @@ export default function PracticePage() {
         </Link>
       </div>
     );
+  }
+
+  if (lives <= 0 && !isPremium) {
+    return <OutOfLivesModal />;
   }
 
   if (isComplete) {

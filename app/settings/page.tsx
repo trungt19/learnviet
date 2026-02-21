@@ -11,9 +11,11 @@ export default function SettingsPage() {
     userName,
     soundEnabled,
     dailyGoalXP,
+    isPremium,
     setUserName,
     toggleSound,
     setDailyGoal,
+    setPremium,
   } = useAppStore();
 
   const [nameInput, setNameInput] = useState(userName);
@@ -110,6 +112,31 @@ export default function SettingsPage() {
                   ? "Serious — dedicated learner"
                   : "Intense — fast-track to fluency"}
           </p>
+        </section>
+
+        <section className="bg-white rounded-2xl p-4 shadow-sm border border-gold-100">
+          <div className="flex items-center justify-between">
+            <div>
+              <div className="text-sm font-heading font-bold text-gray-700">
+                Premium Mode
+              </div>
+              <div className="text-xs text-gray-500">
+                Unlimited lives and no restrictions
+              </div>
+            </div>
+            <button
+              onClick={() => setPremium(!isPremium)}
+              className={`w-12 h-7 rounded-full transition-colors relative ${
+                isPremium ? "bg-gold-500" : "bg-gray-300"
+              }`}
+            >
+              <div
+                className={`w-5 h-5 rounded-full bg-white shadow-sm absolute top-1 transition-transform ${
+                  isPremium ? "translate-x-6" : "translate-x-1"
+                }`}
+              />
+            </button>
+          </div>
         </section>
 
         <section className="bg-white rounded-2xl p-4 shadow-sm border border-gold-100">
