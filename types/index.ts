@@ -50,12 +50,50 @@ export interface StreakDay {
   xpEarned: number;
 }
 
+// === Advanced Features ===
+
+export interface DailyChallenge {
+  id: string;
+  title: string;
+  description: string;
+  emoji: string;
+  type: "lessons" | "correct_streak" | "words" | "quiz" | "speak" | "timed";
+  target: number;
+  current: number;
+  xpReward: number;
+  completed: boolean;
+}
+
+export interface LeaderboardEntry {
+  name: string;
+  xp: number;
+  avatar: string;
+  isUser: boolean;
+}
+
+export interface CrownLevel {
+  packId: string;
+  level: number; // 1-5
+}
+
+export interface MistakeEntry {
+  wordId: string;
+  packId: string;
+  question: string;
+  userAnswer: string;
+  correctAnswer: string;
+  timestamp: string;
+  mode: "quiz" | "listen" | "cloze" | "sentence" | "timed";
+  reviewed: boolean;
+}
+
 export interface AppState {
   // User
   userName: string;
   hasOnboarded: boolean;
   soundEnabled: boolean;
   dailyGoalXP: number;
+  darkMode: boolean;
 
   // XP & Level
   xp: number;
@@ -64,13 +102,17 @@ export interface AppState {
   // Streak
   currentStreak: number;
   longestStreak: number;
-  lastActiveDate: string | null; // YYYY-MM-DD
+  lastActiveDate: string | null;
   streakHistory: StreakDay[];
+  streakFreezes: number;
 
   // Progress
-  wordProgress: Record<string, WordProgress>; // keyed by wordId
+  wordProgress: Record<string, WordProgress>;
   packProgress: Record<string, { started: boolean; completed: boolean }>;
   lastPackId: string | null;
+
+  // Crown Levels
+  crownLevels: Record<string, number>;
 
   // Badges
   badges: Badge[];
@@ -78,10 +120,34 @@ export interface AppState {
   // Custom packs
   customPacks: VocabPack[];
 
+  // Daily Challenges
+  dailyChallenges: DailyChallenge[];
+  dailyChallengeDate: string | null;
+  dailyChallengeStreak: number;
+
+  // Combo
+  currentCombo: number;
+  bestCombo: number;
+
+  // Mistakes
+  mistakes: MistakeEntry[];
+
+  // Leaderboard
+  leaderboardTier: number;
+  weeklyXP: number;
+  weekStartDate: string | null;
+
+  // Script progress
+  scriptProgress: Record<string, boolean>;
+
+  // Dialogue progress
+  dialogueProgress: Record<string, boolean>;
+
   // Actions
   setUserName: (name: string) => void;
   completeOnboarding: () => void;
   toggleSound: () => void;
+  toggleDarkMode: () => void;
   setDailyGoal: (xp: number) => void;
   addXP: (amount: number) => void;
   updateStreak: () => void;
@@ -95,4 +161,18 @@ export interface AppState {
   setLastPack: (packId: string) => void;
   markPackStarted: (packId: string) => void;
   markPackCompleted: (packId: string) => void;
+
+  // Advanced actions
+  setCrownLevel: (packId: string, level: number) => void;
+  incrementCombo: () => void;
+  resetCombo: () => void;
+  addMistake: (mistake: Omit<MistakeEntry, "timestamp" | "reviewed">) => void;
+  markMistakeReviewed: (timestamp: string) => void;
+  clearReviewedMistakes: () => void;
+  refreshDailyChallenges: () => void;
+  updateChallengeProgress: (challengeType: DailyChallenge["type"], amount: number) => void;
+  useStreakFreeze: () => void;
+  completeScriptLesson: (lessonId: string) => void;
+  completeDialogue: (dialogueId: string) => void;
+  updateWeeklyXP: (amount: number) => void;
 }

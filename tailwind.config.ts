@@ -6,6 +6,7 @@ const config: Config = {
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
+  darkMode: "class",
   theme: {
     extend: {
       colors: {
@@ -74,6 +75,21 @@ const config: Config = {
       fontFamily: {
         heading: ["var(--font-nunito)", "sans-serif"],
         body: ["var(--font-inter)", "sans-serif"],
+      },
+      animation: {
+        "combo-pulse": "combo-pulse 0.3s ease-out",
+        "flame-grow": "flame-grow 0.5s ease-out",
+      },
+      keyframes: {
+        "combo-pulse": {
+          "0%": { transform: "scale(1)" },
+          "50%": { transform: "scale(1.3)" },
+          "100%": { transform: "scale(1)" },
+        },
+        "flame-grow": {
+          "0%": { transform: "scale(0.5)", opacity: "0" },
+          "100%": { transform: "scale(1)", opacity: "1" },
+        },
       },
     },
   },
