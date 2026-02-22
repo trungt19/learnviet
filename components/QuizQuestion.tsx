@@ -63,6 +63,7 @@ export function QuizQuestion(props: QuizQuestionProps) {
             onChange={(e) => setInputValue(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleFillInBlank()}
             placeholder="Type the Vietnamese word..."
+            aria-label={`Type Vietnamese for "${word.english}"`}
             disabled={showResult}
             autoFocus
             className={`w-full px-4 py-3 rounded-xl border-2 text-center font-heading text-lg outline-none transition-colors ${
@@ -88,10 +89,11 @@ export function QuizQuestion(props: QuizQuestionProps) {
             <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
+              aria-live="polite"
               className="text-center text-sm text-aodai-600"
             >
               The correct answer is:{" "}
-              <span className="font-bold">{word.vietnamese}</span>
+              <span className="font-bold" lang="vi">{word.vietnamese}</span>
             </motion.p>
           )}
 
@@ -99,6 +101,7 @@ export function QuizQuestion(props: QuizQuestionProps) {
             <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
+              aria-live="polite"
               className="text-center text-sm text-jade-600 font-bold"
             >
               Correct! ✓
@@ -140,7 +143,7 @@ export function QuizQuestion(props: QuizQuestionProps) {
               disabled={showResult}
               className={`p-4 rounded-xl border-2 font-heading font-bold text-sm transition-colors ${bg}`}
             >
-              {option}
+              <span lang="vi">{option}</span>
             </motion.button>
           );
         })}
@@ -150,10 +153,11 @@ export function QuizQuestion(props: QuizQuestionProps) {
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
+          aria-live="polite"
           className="text-center text-sm text-aodai-600 mt-4"
         >
           The correct answer is:{" "}
-          <span className="font-bold">{word.vietnamese}</span>
+          <span className="font-bold" lang="vi">{word.vietnamese}</span>
         </motion.p>
       )}
     </div>

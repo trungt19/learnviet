@@ -33,7 +33,11 @@ export function FlashCard({ word, onResult }: FlashCardProps) {
   return (
     <div className="w-full max-w-sm mx-auto perspective-1000">
       <div
+        role="button"
+        tabIndex={0}
         onClick={handleFlip}
+        onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handleFlip(); } }}
+        aria-label={isFlipped ? `${word.vietnamese}, ${word.english}` : `${word.english}. Tap to reveal Vietnamese`}
         className="relative w-full cursor-pointer"
         style={{ minHeight: 320 }}
       >
@@ -66,7 +70,7 @@ export function FlashCard({ word, onResult }: FlashCardProps) {
             }}
           >
             <span className="text-4xl mb-2">{word.emoji}</span>
-            <h2 className="font-heading text-2xl font-bold text-aodai-700 text-center mb-1">
+            <h2 className="font-heading text-2xl font-bold text-aodai-700 text-center mb-1" lang="vi">
               {word.vietnamese}
             </h2>
             {word.pronunciation && (

@@ -41,11 +41,12 @@ export default function SettingsPage() {
 
       <div className="space-y-6">
         <section className="bg-white rounded-2xl p-4 shadow-sm border border-gold-100">
-          <label className="text-sm font-heading font-bold text-gray-700 block mb-2">
+          <label htmlFor="settings-name" className="text-sm font-heading font-bold text-gray-700 block mb-2">
             Your Name
           </label>
           <div className="flex gap-2">
             <input
+              id="settings-name"
               type="text"
               value={nameInput}
               onChange={(e) => setNameInput(e.target.value)}
@@ -72,6 +73,9 @@ export default function SettingsPage() {
               </div>
             </div>
             <button
+              role="switch"
+              aria-checked={soundEnabled}
+              aria-label="Sound Effects"
               onClick={toggleSound}
               className={`w-12 h-7 rounded-full transition-colors relative ${
                 soundEnabled ? "bg-jade-500" : "bg-gray-300"
@@ -97,6 +101,9 @@ export default function SettingsPage() {
               </div>
             </div>
             <button
+              role="switch"
+              aria-checked={darkMode}
+              aria-label="Dark Mode"
               onClick={toggleDarkMode}
               className={`w-12 h-7 rounded-full transition-colors relative ${
                 darkMode ? "bg-jade-500" : "bg-gray-300"
@@ -152,6 +159,9 @@ export default function SettingsPage() {
               </div>
             </div>
             <button
+              role="switch"
+              aria-checked={isPremium}
+              aria-label="Premium Mode"
               onClick={() => setPremium(!isPremium)}
               className={`w-12 h-7 rounded-full transition-colors relative ${
                 isPremium ? "bg-gold-500" : "bg-gray-300"

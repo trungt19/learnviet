@@ -116,7 +116,7 @@ export function SpeechPractice({
       {/* Word display */}
       <div className="mb-6">
         <span className="text-4xl block mb-3">{word.emoji}</span>
-        <h3 className="font-heading text-2xl font-bold text-gray-800 mb-1">
+        <h3 className="font-heading text-2xl font-bold text-gray-800 mb-1" lang="vi">
           {word.vietnamese}
         </h3>
         {word.pronunciation && (
@@ -149,6 +149,13 @@ export function SpeechPractice({
               whileTap={{ scale: 0.9 }}
               onClick={handleRecord}
               disabled={micState === "recording" || micState === "processing"}
+              aria-label={
+                micState === "recording"
+                  ? "Recording... tap to stop"
+                  : micState === "processing"
+                    ? "Processing speech"
+                    : "Tap to start speaking"
+              }
               className={`relative w-20 h-20 rounded-full flex items-center justify-center text-3xl transition-colors z-10 ${
                 micState === "recording"
                   ? "bg-aodai-500 text-white"
@@ -211,6 +218,7 @@ export function SpeechPractice({
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
+          aria-live="polite"
           className={`p-4 rounded-2xl mb-6 max-w-xs mx-auto ${
             feedback.match === "good"
               ? "bg-jade-50 border border-jade-200"

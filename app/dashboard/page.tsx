@@ -221,9 +221,13 @@ export default function DashboardPage() {
       </div>
 
       {showResetConfirm && (
+        /* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions */
         <div
+          role="dialog"
+          aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm p-4"
           onClick={() => setShowResetConfirm(false)}
+          onKeyDown={(e) => { if (e.key === "Escape") setShowResetConfirm(false); }}
         >
           <motion.div
             initial={{ scale: 0.9, opacity: 0 }}

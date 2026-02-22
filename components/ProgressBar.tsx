@@ -18,7 +18,14 @@ export function ProgressBar({ current, total, color = "#2E7D32" }: ProgressBarPr
           {current} / {total}
         </span>
       </div>
-      <div className="h-2 bg-gold-100 rounded-full overflow-hidden">
+      <div
+        role="progressbar"
+        aria-valuenow={current}
+        aria-valuemin={0}
+        aria-valuemax={total}
+        aria-label={`Progress: ${current} of ${total}`}
+        className="h-2 bg-gold-100 rounded-full overflow-hidden"
+      >
         <motion.div
           className="h-full rounded-full"
           style={{ backgroundColor: color }}

@@ -28,7 +28,14 @@ export function XPBar() {
           </span>
           <span className="text-xs text-gray-500">{xpInLevel}/100 XP</span>
         </div>
-        <div className="h-2 bg-gold-100 rounded-full overflow-hidden">
+        <div
+          role="progressbar"
+          aria-valuenow={xpInLevel}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-label={`Level ${level} progress: ${xpInLevel} of 100 XP`}
+          className="h-2 bg-gold-100 rounded-full overflow-hidden"
+        >
           <motion.div
             className="h-full bg-gradient-to-r from-gold-400 to-aodai-500 rounded-full"
             initial={{ width: 0 }}

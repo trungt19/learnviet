@@ -14,17 +14,17 @@ export function LivesDisplay() {
 
   if (isPremium) {
     return (
-      <div className="flex items-center gap-1">
-        <span className="text-sm">♾️</span>
+      <div role="status" aria-label="Unlimited lives (Premium)" className="flex items-center gap-1">
+        <span className="text-sm" aria-hidden="true">♾️</span>
         <span className="text-xs font-bold text-gold-600">PRO</span>
       </div>
     );
   }
 
   return (
-    <div className="flex items-center gap-0.5">
+    <div role="status" aria-label={`${lives} of ${maxLives} lives`} className="flex items-center gap-0.5">
       {Array.from({ length: maxLives }).map((_, i) => (
-        <span key={i} className="text-sm">
+        <span key={i} className="text-sm" aria-hidden="true">
           {i < lives ? "❤️" : "🤍"}
         </span>
       ))}

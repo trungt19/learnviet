@@ -225,7 +225,7 @@ export default function CustomPacksPage() {
           />
 
           <div>
-            <label className="text-xs text-gray-500 mb-2 block">Emoji</label>
+            <span className="text-xs text-gray-500 mb-2 block" id="emoji-label">Emoji</span>
             <div className="flex gap-2 flex-wrap">
               {emojiOptions.map((e) => (
                 <button
@@ -244,7 +244,7 @@ export default function CustomPacksPage() {
           </div>
 
           <div>
-            <label className="text-xs text-gray-500 mb-2 block">Color</label>
+            <span className="text-xs text-gray-500 mb-2 block" id="color-label">Color</span>
             <div className="flex gap-2">
               {colorSwatches.map((c) => (
                 <button
@@ -335,9 +335,13 @@ export default function CustomPacksPage() {
       )}
 
       {deleteConfirmId && (
+        /* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions */
         <div
+          role="dialog"
+          aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm p-4"
           onClick={() => setDeleteConfirmId(null)}
+          onKeyDown={(e) => { if (e.key === "Escape") setDeleteConfirmId(null); }}
         >
           <motion.div
             initial={{ scale: 0.9, opacity: 0 }}

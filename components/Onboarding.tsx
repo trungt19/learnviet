@@ -61,10 +61,13 @@ export function Onboarding() {
             </p>
 
             {/* Dots */}
-            <div className="flex gap-2 justify-center mb-8">
+            <div className="flex gap-2 justify-center mb-8" role="tablist" aria-label="Onboarding steps">
               {steps.map((_, i) => (
                 <div
                   key={i}
+                  role="tab"
+                  aria-selected={i === step}
+                  aria-label={`Step ${i + 1} of ${steps.length}`}
                   className={`w-2 h-2 rounded-full transition-colors ${
                     i === step ? "bg-aodai-500" : "bg-gold-200"
                   }`}
@@ -109,6 +112,7 @@ export function Onboarding() {
               onChange={(e) => setName(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleFinish()}
               placeholder="Your name"
+              aria-label="Your name"
               autoFocus
               className="w-full px-5 py-4 rounded-2xl border-2 border-gold-200 focus:border-aodai-400 outline-none font-heading text-lg text-center mb-6"
             />

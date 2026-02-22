@@ -31,6 +31,7 @@ export function PackCard({ pack, index }: PackCardProps) {
         whileHover={{ scale: 1.03 }}
         whileTap={{ scale: 0.97 }}
         onClick={() => setShowActions(true)}
+        aria-label={`${pack.name} — ${Math.round(progress * 100)}% complete, ${pack.words.length} words`}
         className="relative flex flex-col items-center p-4 rounded-2xl shadow-sm border border-gold-100 bg-white hover:shadow-md transition-shadow"
       >
         {/* Progress ring */}
@@ -74,9 +75,14 @@ export function PackCard({ pack, index }: PackCardProps) {
       {showActions && (
         <div
           className="fixed inset-0 z-50 flex items-end justify-center bg-black/30 backdrop-blur-sm"
+          role="presentation"
           onClick={() => setShowActions(false)}
+          onKeyDown={(e) => { if (e.key === "Escape") setShowActions(false); }}
         >
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${pack.name} activities`}
             initial={{ y: 300 }}
             animate={{ y: 0 }}
             exit={{ y: 300 }}
