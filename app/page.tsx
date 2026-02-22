@@ -214,6 +214,25 @@ export default function HomePage() {
         </Link>
       </section>
 
+      {/* Heritage Hub CTA */}
+      <section className="mb-6">
+        <Link
+          href="/heritage"
+          className="flex items-center gap-4 p-4 rounded-2xl bg-gradient-to-r from-gold-50 to-aodai-50 border border-gold-100 hover:shadow-md transition-shadow"
+        >
+          <span className="text-3xl">🇻🇳</span>
+          <div className="flex-1">
+            <div className="font-heading font-bold text-gray-800">
+              Heritage Learner
+            </div>
+            <div className="text-xs text-gray-500">
+              Tones, diacritics, grammar &amp; cultural guides
+            </div>
+          </div>
+          <span className="text-gold-500 text-2xl">&rarr;</span>
+        </Link>
+      </section>
+
       {/* Custom Packs */}
       {customPacks.length > 0 && (
         <section className="mb-6">

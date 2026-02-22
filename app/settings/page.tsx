@@ -12,8 +12,10 @@ export default function SettingsPage() {
     soundEnabled,
     dailyGoalXP,
     isPremium,
+    darkMode,
     setUserName,
     toggleSound,
+    toggleDarkMode,
     setDailyGoal,
     setPremium,
   } = useAppStore();
@@ -78,6 +80,31 @@ export default function SettingsPage() {
               <div
                 className={`w-5 h-5 rounded-full bg-white shadow-sm absolute top-1 transition-transform ${
                   soundEnabled ? "translate-x-6" : "translate-x-1"
+                }`}
+              />
+            </button>
+          </div>
+        </section>
+
+        <section className="bg-white rounded-2xl p-4 shadow-sm border border-gold-100">
+          <div className="flex items-center justify-between">
+            <div>
+              <div className="text-sm font-heading font-bold text-gray-700">
+                Dark Mode
+              </div>
+              <div className="text-xs text-gray-500">
+                Easier on the eyes at night
+              </div>
+            </div>
+            <button
+              onClick={toggleDarkMode}
+              className={`w-12 h-7 rounded-full transition-colors relative ${
+                darkMode ? "bg-jade-500" : "bg-gray-300"
+              }`}
+            >
+              <div
+                className={`w-5 h-5 rounded-full bg-white shadow-sm absolute top-1 transition-transform ${
+                  darkMode ? "translate-x-6" : "translate-x-1"
                 }`}
               />
             </button>
@@ -150,8 +177,14 @@ export default function SettingsPage() {
             and spaced repetition for long-term retention.
           </p>
           <p className="text-xs text-gray-400 mt-2">
-            Version 1.0 &middot; Made with ❤️
+            Version 2.0 &middot; Made with ❤️
           </p>
+          <Link
+            href="/privacy"
+            className="text-xs text-jade-600 hover:text-jade-700 mt-2 inline-block"
+          >
+            Privacy Policy →
+          </Link>
         </section>
       </div>
     </div>

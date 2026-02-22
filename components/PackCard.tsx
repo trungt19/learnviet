@@ -171,6 +171,34 @@ export function PackCard({ pack, index }: PackCardProps) {
                   </div>
                 </Link>
               </div>
+
+              <div className="flex gap-3">
+                <Link
+                  href={`/cloze/${pack.id}`}
+                  onClick={() => setShowActions(false)}
+                  className="flex-1 flex items-center gap-2 p-3 rounded-xl bg-orange-50 hover:bg-orange-100 transition-colors"
+                >
+                  <span className="text-xl">✏️</span>
+                  <div>
+                    <div className="font-heading font-bold text-orange-700 text-sm">
+                      Fill-in
+                    </div>
+                  </div>
+                </Link>
+
+                <Link
+                  href={`/timed/${pack.id}`}
+                  onClick={() => setShowActions(false)}
+                  className="flex-1 flex items-center gap-2 p-3 rounded-xl bg-rose-50 hover:bg-rose-100 transition-colors"
+                >
+                  <span className="text-xl">⏱️</span>
+                  <div>
+                    <div className="font-heading font-bold text-rose-700 text-sm">
+                      Timed
+                    </div>
+                  </div>
+                </Link>
+              </div>
             </div>
 
             <button

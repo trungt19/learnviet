@@ -178,6 +178,34 @@ export default function DashboardPage() {
 
       <div className="space-y-3">
         <Link
+          href="/leaderboard"
+          className="block w-full py-3 px-4 rounded-xl bg-gold-50 hover:bg-gold-100 text-gold-700 font-heading font-bold text-sm text-center transition-colors"
+        >
+          🏆 Leaderboard
+        </Link>
+
+        <Link
+          href="/mistakes"
+          className="block w-full py-3 px-4 rounded-xl bg-aodai-50 hover:bg-aodai-100 text-aodai-600 font-heading font-bold text-sm text-center transition-colors"
+        >
+          📝 Review Mistakes
+        </Link>
+
+        <Link
+          href="/heritage"
+          className="block w-full py-3 px-4 rounded-xl bg-gold-50 hover:bg-gold-100 text-gold-700 font-heading font-bold text-sm text-center transition-colors"
+        >
+          🇻🇳 Heritage Hub
+        </Link>
+
+        <Link
+          href="/grammar"
+          className="block w-full py-3 px-4 rounded-xl bg-jade-50 hover:bg-jade-100 text-jade-700 font-heading font-bold text-sm text-center transition-colors"
+        >
+          📚 Grammar Tips
+        </Link>
+
+        <Link
           href="/dashboard/packs"
           className="block w-full py-3 px-4 rounded-xl bg-jade-50 hover:bg-jade-100 text-jade-700 font-heading font-bold text-sm text-center transition-colors"
         >

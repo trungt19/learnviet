@@ -144,7 +144,6 @@ export default function QuizPage() {
         celebrationBurst();
         checkBadges(finalCorrect, quizItems.length);
         setIsComplete(true);
-        if (correct) setCorrectCount((c) => c + 1);
       } else {
         setCurrentIndex((i) => i + 1);
       }

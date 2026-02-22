@@ -5,9 +5,10 @@ import { usePathname } from "next/navigation";
 
 const tabs = [
   { href: "/", label: "Home", icon: "🏠" },
+  { href: "/challenges", label: "Daily", icon: "🎯" },
   { href: "/dashboard", label: "Progress", icon: "📊" },
   { href: "/badges", label: "Badges", icon: "🏅" },
-  { href: "/settings", label: "Settings", icon: "⚙️" },
+  { href: "/settings", label: "More", icon: "⚙️" },
 ];
 
 export function BottomNav() {

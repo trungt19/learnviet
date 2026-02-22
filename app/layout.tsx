@@ -3,6 +3,7 @@ import { Nunito, Inter } from "next/font/google";
 import "./globals.css";
 import { XPBar } from "@/components/XPBar";
 import { BottomNav } from "@/components/BottomNav";
+import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
 
 const nunito = Nunito({
   subsets: ["latin", "vietnamese"],
@@ -52,6 +53,7 @@ export default function RootLayout({
         </header>
         <main className="pb-24 px-4 max-w-lg mx-auto">{children}</main>
         <BottomNav />
+        <ServiceWorkerRegister />
       </body>
     </html>
   );
